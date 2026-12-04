@@ -1,0 +1,8 @@
+# compiled programs
+orbitcalc
+tests
+*.o
+
+# Mac / sanitizer debug files
+*.dSYM/
+.DS_Store
