@@ -16,12 +16,13 @@ struct TransferResult
     double dv2KmS{};
     double totalKmS{};
     double timeS{};
+    
 };
 
 struct Stage
 {
     double ispS{};
-    double fullMassKg = fullMassKg / dryMassKg;
+    double fullMassKg{};  
     double dryMassKg{};
 };
 
