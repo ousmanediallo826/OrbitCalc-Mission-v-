@@ -1,7 +1,7 @@
 #ifndef UNITS_H
 #define UNITS_H
 
-constexpr double PI{ 3.14159265358979323846 };
+constexpr double pi{ 3.14159265358979323846 };
 constexpr double gO{ 9.80665 }; // m/s^2, standard gravity
 
 
