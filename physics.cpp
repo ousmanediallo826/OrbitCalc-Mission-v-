@@ -23,7 +23,7 @@ double periodS(const Orbit& p)
     const BodyData body {
         getBodyData(p.body)};
 
-    return 2.0 * pi * std::sqrt( cube(radiusKm(p)) / body.mu );
+    return 2.0 * pi * std::sqrt( cube(radiusKm(p)) / body.mu ) / 60;
 }
 
 double escapeSpeedKmS(const Orbit& e)
