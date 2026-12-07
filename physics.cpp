@@ -55,3 +55,17 @@ TransferResult hohmann(const Orbit& from, const Orbit& to)
     return t;
 }
 
+// tep 7: the rocket equation
+
+double stageDeltaVKmS(const Stage& s)
+{
+    if(s.dryMassKg <= 0.0 || s.fullMassKg <= s.dryMassKg || s.ispS <= 0.0)
+    {
+        return 0.0;
+    }
+
+    const double massRatio{ s.fullMassKg / s.dryMassKg };
+
+    return s.ispS * gO * std::log(massRatio) / 1000.0;
+}
+

@@ -57,5 +57,22 @@ int main()
     std::cout << "  burn 2: " << down.dv2KmS << " km/s" << '\n';
 	std::cout << "    total:  " << down.totalKmS << " km/s" << '\n';         
     std::cout << "  time:   " << secondsToHours(down.timeS) <<  " h" << '\n';
+
+
+
+	Stage upper{ 450.0, 20000.0, 8000.0 };
+	std::cout << "stage dv: " << stageDeltaVKmS(upper) << " km/s" << '\n';
+
+	Stage broken{ 450.0, 8000.0, 20000.0 };
+	std::cout << "stage dv: " << stageDeltaVKmS(broken) << " km/s" << '\n';
+
+	Stage smal{ 300.0, 1000.0, 500.0 };
+	std::cout << "stage dv: " << stageDeltaVKmS(smal) << " km/s" << '\n';
+
+
+	std::cout << " The verdict: " << '\n';
+	std::cout << stageDeltaVKmS(upper) - geo.totalKmS << '\n';
+
+
 	return 0;
 }
