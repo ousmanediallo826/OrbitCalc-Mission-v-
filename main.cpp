@@ -3,6 +3,7 @@
 #include "physics.h"
 #include <iomanip>
 #include <string_view>
+#include "mission.h"
 
 // Three overloads
 void printLine(std::string_view label, double value, std::string_view unit)
@@ -15,14 +16,14 @@ void printLine(std::string_view label, double value, std::string_view unit)
 
 void printLine(std::string_view label, std::string_view text)
 {
-	std::cout << "\n\n"
+	std::cout << " "
 			  << std::left << std::setw(22) << label
 			  << std::right << std::fixed << std::setprecision(3) <<  text  << '\n';
 }
 
 void printLine(std::string_view label, int value)
 {
-	std::cout << "\n\n"
+	std::cout << "  "
 			  << std::left << std::setw(22)  << label
 			  << std::right << std::fixed << std::setprecision(3) << value  << '\n';
 }
@@ -45,7 +46,16 @@ int main()
 {
 	// orbitReport(Orbit{420.0});
 
-	orbitReport(Orbit{100.0, Body::moon});
-	printLine("verdict", "FEASIBLE");
+	Leg raise{ "LEO 300 km to GEO", nullptr, Orbit{300.0}, Orbit{35786.0} };
+
+	Leg trim{ "station-keeping reserve", nullptr, {}, {}, 0.050, LegType::fixed };
+
+	raise.next = &trim;
+
+	// orbitReport(Orbit{100.0, Body::moon});
+	// printLine("verdict", "FEASIBLE");
+
+	printLine("leg 1", raise.name);
+	printLine("leg 2", raise.next->name);
 	return 0;
 }
