@@ -57,5 +57,9 @@ int main()
 
 	printLine("leg 1", raise.name);
 	printLine("leg 2", raise.next->name);
+
+
+	printLine("raise cost", legDeltaVKmS(raise), "km/s");
+	printLine("trim cost", legDeltaVKmS(trim), "km/s");
 	return 0;
 }

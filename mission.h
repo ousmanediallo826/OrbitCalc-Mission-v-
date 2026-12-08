@@ -16,7 +16,9 @@ struct Leg
     Orbit to{};
     double fixedDvKmS{};
     LegType type{ LegType::transfer };
-    
+
 };
+
+double legDeltaVKmS(const Leg& leg);
 
 #endif
