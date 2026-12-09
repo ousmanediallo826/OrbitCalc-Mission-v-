@@ -21,4 +21,8 @@ struct Leg
 
 double legDeltaVKmS(const Leg& leg);
 
+double totalDeltaVKmS(const Leg* first);
+int countLegs(const Leg* first);
+const Leg* mostExpensiveLeg(const Leg* first);
+
 #endif

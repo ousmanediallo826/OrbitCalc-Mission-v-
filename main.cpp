@@ -61,5 +61,24 @@ int main()
 
 	printLine("raise cost", legDeltaVKmS(raise), "km/s");
 	printLine("trim cost", legDeltaVKmS(trim), "km/s");
+
+
+
+	printLine("empty total", totalDeltaVKmS(nullptr), "km/s");
+	printLine("empty count", countLegs(nullptr));
+
+	const Leg* none{ mostExpensiveLeg(nullptr) };
+	if(none == nullptr){
+		printLine("empty worst", "none");
+	}
+
+	printLine("mission total", totalDeltaVKmS(&raise), "km/s");
+	printLine("mission legs", countLegs(&raise));
+
+	const Leg* worst{ mostExpensiveLeg(&raise) };
+	if(worst != nullptr)
+	{
+		printLine("most expensive", worst->name);
+	}
 	return 0;
 }
