@@ -161,3 +161,5 @@ Dependencies flow one way only: `units.h ← body.h ← physics ← mission ← 
 ## Author
 
 **Ousmane Diallo**, a Computer Systems Technology student at City Tech (CUNY), writing the software that lets machines reason about the physical world: today orbits, tomorrow the robots that will explore it.
+
+**Great achievements are gifts of knowledge to humanity.**
