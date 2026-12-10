@@ -41,7 +41,39 @@ void orbitReport(const Orbit& o)
 
 
 }
+void missionReport(std::string_view name, const Leg* first, const Stage& stage)
+{
+    // 1. TITLE
+    std::cout << "Mission: " << name << '\n';
 
+    // 2. LEG LIST
+    int n{ 1 };
+    for (const Leg* c{ first }; c != nullptr; c = c->next)
+    {
+        std::cout << "  leg " << n << ": " << c->name
+                  << " (" << toString(c->type) << ")  "
+                  << std::fixed << std::setprecision(3)
+                  << legDeltaVKmS(*c) << " km/s\n";
+        ++n;
+    }
+
+    // 3. NUMBERS
+    const double required{ totalDeltaVKmS(first) };
+    const double available{ stageDeltaVKmS(stage) };
+
+    printLine("legs", countLegs(first));
+    printLine("required dv", required, "km/s");
+    printLine("stage can deliver", available, "km/s");
+    printLine("margin", available - required, "km/s");
+    printLine("verdict", toString(evaluate(required, available)));
+
+    // 4. WORST LEG
+    const Leg* worst{ mostExpensiveLeg(first) };
+    if (worst != nullptr)
+    {
+        printLine("most expensive leg", worst->name);
+    }
+}
 int main()
 {
 	// orbitReport(Orbit{420.0});
@@ -88,5 +120,11 @@ int main()
 	printLine("verdict", toString(evaluate(required, available)));
 	printLine("leg 1 type", toString(raise.type));
 	printLine("body", toString(raise.from.body));
+
+
+	missionReport("GEO delivery", &raise, upper);
+	missionReport("empty", nullptr, upper);
+
+
 	return 0;
 }
