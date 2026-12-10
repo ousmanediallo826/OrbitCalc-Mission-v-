@@ -3,7 +3,7 @@
 #include "physics.h"
 #include <string>
 #include <string_view>
-// everything for this file goes here, between the lines
+
 
 enum class LegType{ transfer, fixed };
 enum class Verdict{ feasible, marginal, notFeasible };
