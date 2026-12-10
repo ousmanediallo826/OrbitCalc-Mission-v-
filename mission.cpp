@@ -6,7 +6,7 @@ double legDeltaVKmS(const Leg& leg)
 {
     switch (leg.type)
     {
-        case LegType::transfer: return hohmann(leg.form, leg.to).totalKmS;
+        case LegType::transfer: return hohmann(leg.from, leg.to).totalKmS;
         case LegType::fixed: return leg.fixedDvKmS;
     }
     return 0.0;
@@ -50,6 +50,45 @@ const Leg* mostExpensiveLeg(const Leg* first)
         }
         current = current->next;
     }
+
     return best;
 
+}
+
+Verdict evaluate(double requiredKmS, double availableKmS)
+{
+    if(availableKmS < requiredKmS)
+    {
+        return Verdict::notFeasible;
+    }
+    if (availableKmS - requiredKmS < requiredKmS * marginalFraction)
+    {
+        return Verdict::marginal;
+    }
+
+    return Verdict::feasible;
+}
+
+std::string_view toString(Verdict v)
+{
+    switch (v)
+    {
+        case Verdict::feasible: return "FEASIBLE";
+        case Verdict::marginal: return "MARGINAL";
+        case Verdict::notFeasible: return "NOT FEASIBLE";
+    }
+    return "???";
+}
+std::string_view toString(LegType leg)
+{
+    switch (leg)
+    {
+        case LegType::transfer: return "TRANSFER";
+        case LegType::fixed: return "FIXED";
+    }
+    return "???";
+}
+std::string_view toString(Body b)
+{
+    return getBodyData(b).name;
 }

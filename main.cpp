@@ -80,5 +80,13 @@ int main()
 	{
 		printLine("most expensive", worst->name);
 	}
+
+
+	Stage upper{ 450.0, 20000.0, 8000.0 };
+	const double required{ totalDeltaVKmS(&raise) };
+	const double available{ stageDeltaVKmS(upper) };
+	printLine("verdict", toString(evaluate(required, available)));
+	printLine("leg 1 type", toString(raise.type));
+	printLine("body", toString(raise.from.body));
 	return 0;
 }
